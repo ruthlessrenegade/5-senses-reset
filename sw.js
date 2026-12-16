@@ -1,6 +1,6 @@
 // Offline support for the 5 Senses Reset. The page is checked online first (so updates arrive), with the saved copy as backup.
 // Voice clips have the content in their name, so a saved clip never goes stale.
-const V='838a8f917e', PAGE='nnc-reset-page-'+V, CLIPS='nnc-reset-clips';
+const V='ae8fbb0d30', PAGE='nnc-reset-page-'+V, CLIPS='nnc-reset-clips';
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(PAGE).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png'])).catch(()=>{})); self.skipWaiting(); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('nnc-reset-page-')&&k!==PAGE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{ const r=e.request; if(r.method!=='GET') return; const u=new URL(r.url); if(u.origin!==location.origin) return;
